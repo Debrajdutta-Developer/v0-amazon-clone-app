@@ -40,6 +40,10 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   const [selectedImage, setSelectedImage] = useState(0)
   const addItem = useCartStore((state) => state.addItem)
 
+  useEffect(() => {
+    useCartStore.persist.rehydrate()
+  }, [])
+
   const product = products.find((p) => p.id === id)
 
   if (!product) {

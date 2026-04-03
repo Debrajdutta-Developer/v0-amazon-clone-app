@@ -15,10 +15,12 @@ import { Separator } from "@/components/ui/separator"
 import { useCartStore } from "@/lib/store"
 
 export default function CheckoutPage() {
+  const [mounted, setMounted] = useState(false)
   const { items, getTotalPrice, clearCart } = useCartStore()
 
   useEffect(() => {
     useCartStore.persist.rehydrate()
+    setMounted(true)
   }, [])
 
   const [step, setStep] = useState(1)
@@ -36,6 +38,21 @@ export default function CheckoutPage() {
   const handlePlaceOrder = () => {
     setOrderPlaced(true)
     clearCart()
+  }
+
+  if (!mounted) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex flex-1 items-center justify-center bg-muted/30">
+          <div className="text-center">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto"></div>
+            <p className="mt-4 text-muted-foreground">Loading checkout...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
   if (orderPlaced) {
