@@ -28,12 +28,21 @@ const categories = [
 export function Header() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
-  const [mounted, setMounted] = useState(false)
-  const totalItems = useCartStore((state) => state.getTotalItems())
+  const [cartCount, setCartCount] = useState(0)
 
   useEffect(() => {
+    // Rehydrate the persisted cart store from localStorage on client mount
     useCartStore.persist.rehydrate()
-    setMounted(true)
+
+    // Set initial count after rehydration completes
+    setCartCount(useCartStore.getState().getTotalItems())
+
+    // Subscribe to future store changes
+    const unsubscribe = useCartStore.subscribe((state) => {
+      setCartCount(state.getTotalItems())
+    })
+
+    return () => unsubscribe()
   }, [])
 
   return (
@@ -138,7 +147,7 @@ export function Header() {
                 <div className="relative">
                   <ShoppingCart className="h-7 w-7" />
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {mounted ? totalItems : 0}
+                    {cartCount}
                   </span>
                 </div>
                 <span className="hidden text-sm font-bold lg:block">Cart</span>
