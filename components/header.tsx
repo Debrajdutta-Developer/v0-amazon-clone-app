@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useCartStore } from "@/lib/store"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 const categories = [
   "All",
@@ -28,7 +28,13 @@ const categories = [
 export function Header() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
+  const [mounted, setMounted] = useState(false)
   const totalItems = useCartStore((state) => state.getTotalItems())
+
+  useEffect(() => {
+    useCartStore.persist.rehydrate()
+    setMounted(true)
+  }, [])
 
   return (
     <header className="sticky top-0 z-50">
@@ -132,7 +138,7 @@ export function Header() {
                 <div className="relative">
                   <ShoppingCart className="h-7 w-7" />
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                    {totalItems}
+                    {mounted ? totalItems : 0}
                   </span>
                 </div>
                 <span className="hidden text-sm font-bold lg:block">Cart</span>

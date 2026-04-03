@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight, Lock, CreditCard, Truck, Check, MapPin } from "lucide-react"
@@ -16,6 +16,11 @@ import { useCartStore } from "@/lib/store"
 
 export default function CheckoutPage() {
   const { items, getTotalPrice, clearCart } = useCartStore()
+
+  useEffect(() => {
+    useCartStore.persist.rehydrate()
+  }, [])
+
   const [step, setStep] = useState(1)
   const [shippingMethod, setShippingMethod] = useState("standard")
   const [paymentMethod, setPaymentMethod] = useState("card")
@@ -105,7 +110,6 @@ export default function CheckoutPage() {
 
       <main className="flex-1 bg-muted/30">
         <div className="mx-auto max-w-7xl px-4 py-6">
-          {/* Breadcrumb */}
           <nav className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-primary hover:underline">
               Home
@@ -118,7 +122,6 @@ export default function CheckoutPage() {
             <span className="text-foreground">Checkout</span>
           </nav>
 
-          {/* Progress Steps */}
           <div className="mb-8">
             <div className="flex items-center justify-center gap-4">
               {[
@@ -157,9 +160,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1fr,400px]">
-            {/* Main Content */}
             <div className="space-y-6">
-              {/* Step 1: Shipping Address */}
               {step === 1 && (
                 <Card className="border-0 shadow-sm">
                   <CardHeader>
@@ -216,9 +217,7 @@ export default function CheckoutPage() {
                             <RadioGroupItem value="free" id="free" />
                             <Label htmlFor="free" className="cursor-pointer">
                               <span className="font-medium">Free Shipping</span>
-                              <p className="text-sm text-muted-foreground">
-                                7-10 business days
-                              </p>
+                              <p className="text-sm text-muted-foreground">7-10 business days</p>
                             </Label>
                           </div>
                           <span className="font-medium">FREE</span>
@@ -228,9 +227,7 @@ export default function CheckoutPage() {
                             <RadioGroupItem value="standard" id="standard" />
                             <Label htmlFor="standard" className="cursor-pointer">
                               <span className="font-medium">Standard Shipping</span>
-                              <p className="text-sm text-muted-foreground">
-                                3-5 business days
-                              </p>
+                              <p className="text-sm text-muted-foreground">3-5 business days</p>
                             </Label>
                           </div>
                           <span className="font-medium">$4.99</span>
@@ -240,9 +237,7 @@ export default function CheckoutPage() {
                             <RadioGroupItem value="express" id="express" />
                             <Label htmlFor="express" className="cursor-pointer">
                               <span className="font-medium">Express Shipping</span>
-                              <p className="text-sm text-muted-foreground">
-                                1-2 business days
-                              </p>
+                              <p className="text-sm text-muted-foreground">1-2 business days</p>
                             </Label>
                           </div>
                           <span className="font-medium">$9.99</span>
@@ -261,7 +256,6 @@ export default function CheckoutPage() {
                 </Card>
               )}
 
-              {/* Step 2: Payment */}
               {step === 2 && (
                 <Card className="border-0 shadow-sm">
                   <CardHeader>
@@ -285,11 +279,7 @@ export default function CheckoutPage() {
                       <div className="mt-6 space-y-4 rounded-lg border border-border p-4">
                         <div className="space-y-2">
                           <Label htmlFor="cardNumber">Card Number</Label>
-                          <Input
-                            id="cardNumber"
-                            placeholder="1234 5678 9012 3456"
-                            maxLength={19}
-                          />
+                          <Input id="cardNumber" placeholder="1234 5678 9012 3456" maxLength={19} />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="cardName">Name on Card</Label>
@@ -314,11 +304,7 @@ export default function CheckoutPage() {
                     </div>
 
                     <div className="flex gap-4">
-                      <Button
-                        variant="outline"
-                        className="flex-1"
-                        onClick={() => setStep(1)}
-                      >
+                      <Button variant="outline" className="flex-1" onClick={() => setStep(1)}>
                         Back
                       </Button>
                       <Button
@@ -332,23 +318,16 @@ export default function CheckoutPage() {
                 </Card>
               )}
 
-              {/* Step 3: Review */}
               {step === 3 && (
                 <Card className="border-0 shadow-sm">
                   <CardHeader>
                     <CardTitle>Review Your Order</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                    {/* Shipping Summary */}
                     <div className="rounded-lg border border-border p-4">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-foreground">Shipping Address</h3>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-primary"
-                          onClick={() => setStep(1)}
-                        >
+                        <Button variant="ghost" size="sm" className="text-primary" onClick={() => setStep(1)}>
                           Edit
                         </Button>
                       </div>
@@ -371,16 +350,10 @@ export default function CheckoutPage() {
                       </div>
                     </div>
 
-                    {/* Payment Summary */}
                     <div className="rounded-lg border border-border p-4">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-foreground">Payment Method</h3>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-primary"
-                          onClick={() => setStep(2)}
-                        >
+                        <Button variant="ghost" size="sm" className="text-primary" onClick={() => setStep(2)}>
                           Edit
                         </Button>
                       </div>
@@ -390,29 +363,17 @@ export default function CheckoutPage() {
                       </div>
                     </div>
 
-                    {/* Items Summary */}
                     <div className="rounded-lg border border-border p-4">
-                      <h3 className="mb-4 font-semibold text-foreground">
-                        Items ({itemCount})
-                      </h3>
+                      <h3 className="mb-4 font-semibold text-foreground">Items ({itemCount})</h3>
                       <div className="space-y-4">
                         {items.map((item) => (
                           <div key={item.id} className="flex gap-4">
                             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                              <Image
-                                src={item.image}
-                                alt={item.name}
-                                fill
-                                className="object-contain p-1"
-                              />
+                              <Image src={item.image} alt={item.name} fill className="object-contain p-1" />
                             </div>
                             <div className="flex-1">
-                              <p className="text-sm font-medium text-foreground line-clamp-1">
-                                {item.name}
-                              </p>
-                              <p className="text-sm text-muted-foreground">
-                                Qty: {item.quantity}
-                              </p>
+                              <p className="text-sm font-medium text-foreground line-clamp-1">{item.name}</p>
+                              <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
                             </div>
                             <span className="font-medium text-foreground">
                               ${(item.price * item.quantity).toFixed(2)}
@@ -423,11 +384,7 @@ export default function CheckoutPage() {
                     </div>
 
                     <div className="flex gap-4">
-                      <Button
-                        variant="outline"
-                        className="flex-1"
-                        onClick={() => setStep(2)}
-                      >
+                      <Button variant="outline" className="flex-1" onClick={() => setStep(2)}>
                         Back
                       </Button>
                       <Button
@@ -442,7 +399,6 @@ export default function CheckoutPage() {
               )}
             </div>
 
-            {/* Order Summary Sidebar */}
             <div className="lg:sticky lg:top-24 lg:self-start">
               <Card className="border-0 shadow-sm">
                 <CardHeader>
@@ -450,9 +406,7 @@ export default function CheckoutPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">
-                      Items ({itemCount})
-                    </span>
+                    <span className="text-muted-foreground">Items ({itemCount})</span>
                     <span className="text-foreground">${subtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
@@ -470,34 +424,21 @@ export default function CheckoutPage() {
                     <span className="text-foreground">Order Total</span>
                     <span className="text-foreground">${total.toFixed(2)}</span>
                   </div>
-
-                  {/* Items Preview */}
                   <Separator />
                   <div className="space-y-3">
                     {items.slice(0, 3).map((item) => (
                       <div key={item.id} className="flex gap-3">
                         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-muted">
-                          <Image
-                            src={item.image}
-                            alt={item.name}
-                            fill
-                            className="object-contain p-1"
-                          />
+                          <Image src={item.image} alt={item.name} fill className="object-contain p-1" />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs text-foreground line-clamp-2">
-                            {item.name}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            Qty: {item.quantity}
-                          </p>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs text-foreground line-clamp-2">{item.name}</p>
+                          <p className="text-xs text-muted-foreground">Qty: {item.quantity}</p>
                         </div>
                       </div>
                     ))}
                     {items.length > 3 && (
-                      <p className="text-xs text-muted-foreground">
-                        +{items.length - 3} more items
-                      </p>
+                      <p className="text-xs text-muted-foreground">+{items.length - 3} more items</p>
                     )}
                   </div>
                 </CardContent>

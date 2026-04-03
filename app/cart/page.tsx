@@ -11,11 +11,23 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { useCartStore, products } from "@/lib/store"
 import { ProductCard } from "@/components/product-card"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 export default function CartPage() {
+  const [mounted, setMounted] = useState(false)
   const { items, removeItem, updateQuantity, clearCart, getTotalPrice } = useCartStore()
-  const [selectedItems, setSelectedItems] = useState<string[]>(items.map(i => i.id))
+  const [selectedItems, setSelectedItems] = useState<string[]>([])
+
+  useEffect(() => {
+    useCartStore.persist.rehydrate()
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (mounted) {
+      setSelectedItems(items.map(i => i.id))
+    }
+  }, [mounted, items])
 
   const toggleSelectAll = () => {
     if (selectedItems.length === items.length) {
@@ -42,6 +54,21 @@ export default function CartPage() {
     .reduce((total, item) => total + item.quantity, 0)
 
   const recommendedProducts = products.slice(0, 6)
+
+  if (!mounted) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex flex-1 items-center justify-center bg-muted/30">
+          <div className="text-center">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent mx-auto"></div>
+            <p className="mt-4 text-muted-foreground">Loading cart...</p>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
 
   if (items.length === 0) {
     return (

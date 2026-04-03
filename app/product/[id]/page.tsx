@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { products, useCartStore } from "@/lib/store"
 import { ProductCard } from "@/components/product-card"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 function StarRating({ rating, size = "default" }: { rating: number; size?: "default" | "large" }) {
   const starSize = size === "large" ? "h-5 w-5" : "h-4 w-4"
