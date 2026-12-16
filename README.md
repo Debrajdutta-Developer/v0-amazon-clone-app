@@ -1,27 +1,50 @@
-# Amazon-clone-app
+# Amazon Storefront UI Demo
 
-## Getting Started
+A Next.js storefront-interface prototype exploring product discovery, product detail pages, cart interactions, and checkout-oriented UI flows.
 
-First, run the development server:
+## Technology
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Radix UI components and Lucide icons
+- Zustand for client-side state
+
+## Run locally
+
+Requires Node.js and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a production build with:
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more, take a look at the following resources:
+Run static linting with:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+```bash
+npm run lint
+```
 
-<a href="https://v0.app/chat/api/kiro/clone/Debrajdutta-Developer/v0-amazon-clone-app" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+## Scope and limitations
+
+This repository is a storefront UI/demo project. Product listings, cart state, and checkout screens must not be interpreted as a live Amazon integration, real inventory, payment processing, order fulfillment, or production commerce backend. Do not enter real payment or personal information.
+
+## Repository structure
+
+- `app/`: Next.js routes and page layouts
+- `components/`: storefront and shared UI components
+- `package.json`: scripts and dependencies
+
+## License and branding
+
+This is an independent educational interface project and is not affiliated with or endorsed by Amazon.
